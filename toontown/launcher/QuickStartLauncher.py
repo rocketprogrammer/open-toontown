@@ -14,6 +14,9 @@ if json.loads(os.getenv("USE_LIVE_SERVER").lower()):
     # Production environment
     loadPrcFileData("Override Client Config",
                     "game-server unite.sunrise.games:6667")
+elif os.getenv("GAME_SERVER"):
+    loadPrcFileData("Override Client Config",
+                    f"game-server {os.getenv('GAME_SERVER')}\nserver-want-ssl false")
 
 from toontown.launcher.QuickLauncher import QuickLauncher
 launcher = QuickLauncher()
